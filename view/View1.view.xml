@@ -1,0 +1,78 @@
+<mvc:View
+    controllerName="naruto.crudoperations.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page id="page" title="Product Management">
+        <content>
+            <VBox id="_IDGenVBox2" class="sapUiSmallMargin">
+
+                <Toolbar id="_IDGenToolbar" class="sapUiSmallMarginTop">
+                    <Button id="_IDGenButton" text="Create" icon="sap-icon://add" press=".onCreatePress" />
+                    <Button id="_IDGenButton3" text="Edit" icon="sap-icon://edit" press=".onEditPress" />
+                    <!-- <Button id="_IDGenButton5" text="Delete" icon="sap-icon://delete" press=".onDeletePress" /> -->
+                </Toolbar>
+
+                <Table id="itemTable" mode="SingleSelectMaster" items="{/Products}">
+                    <columns>
+                        <Column id="_IDGenColumn"><Text id="_IDGenText" text="Product ID" /></Column>
+                        <Column id="_IDGenColumn1"><Text id="_IDGenText1" text="Product Name" /></Column>
+                        <Column id="_IDGenColumn2"><Text id="_IDGenText2" text="Description" /></Column>
+                        <Column id="_IDGenColumn3"><Text id="_IDGenText3" text="Price"/></Column>
+                        <Column id="_IDGenColumn4"><Text id="_IDGenText4" text="Rating"/></Column>
+                        <Column id="_IDGenColumn6"><Text id="_IDGenText7" /></Column> 
+                        
+                        
+                    </columns>
+
+                    <items>
+                        <ColumnListItem id="_IDGenColumnListItem1">
+                            <cells>
+                                <Text id="_IDGenText5" text="{ID}" />
+                                <Text id="_IDGenText6" text="{Name}" />
+                                <Text id="_IDGenText8" text="{Description}" />
+                                <Text id="_IDGenText9" text="{Price}" />
+                                <Text id="_IDGenText10" text="{Rating}" />
+                                <Button id="_IDGenButton5" text="Delete" icon="sap-icon://delete" press=".onDeletePress" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <form:SimpleForm id="evaluationForm" editable="true" layout="ResponsiveGridLayout" title="Bank Rating" class="sapUiMediumMarginTop">
+
+                    <form:content>
+                        <Label id="_IDGenLabel12" text="Quality" />
+                        <Input id="quality" type="Number"  placeholder="Enter Quality (1-100)" liveChange=".onFieldChange" />
+
+                        <Label id="_IDGenLabel13" text="Efficiency" />
+                        <Input id="efficiency" type="Number"  placeholder="Enter Efficiency (1-100)" liveChange=".onFieldChange" />
+
+                        <Label id="_IDGenLabel14" text="Teamwork" />
+                        <Input id="teamwork" type="Number"  placeholder="Enter Teamwork (1-100)" liveChange=".onFieldChange" />
+
+                        <Label id="_IDGenLabel15" text="Total" />
+                        <Input id="total" editable="false" />
+
+                        <Label id="_IDGenLabel16" text="Bank Name With BranchName" />
+                        <Input id="bank"  required="false" placeholder="Enter Bank Branch Name" />
+
+                        <Label id="_IDGenLabel17" text="Address" />
+                        <Input id="address" required="false" placeholder="Enter Address" />
+
+                        <HBox id="_IDGenHBox" class="sapUiMediumMarginTop">
+                            <Button id="_IDGenButton1" text="Save" press=".onSaveEvaluation" type="Emphasized" />
+                            <Button id="_IDGenButton8" text="Submit" press=".onSubmitEvaluation" class="sapUiSmallMarginBegin" />
+                        </HBox>
+                    </form:content>
+                </form:SimpleForm>
+            </VBox>
+
+
+        </content>
+    </Page>
+
+    
+</mvc:View>
